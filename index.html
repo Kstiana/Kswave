@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KsWave</title>
+    <meta name="description" content="KsWave banking app - Manage cards, track spending with analytics, transfer money securely, and monitor investments. Your all-in-one financial companion.">
+    <meta name="theme-color" content="#a855f7">
+     <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.png" type="image/png">
+</head>
+<body class="dark-mode">
+    <div class="animated-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="login-screen" id="login-screen">
+        <div class="login-card">
+            
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-auth-tab="login">Log In</button>
+                <button class="auth-tab" data-auth-tab="signup">Sign Up</button>
+            </div>
+
+            <form class="login-form" id="login-form">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="login-email" placeholder="you@email.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div class="password-field">
+                        <input type="password" class="form-input" id="login-password" placeholder="Enter your password">
+                        <button type="button" class="password-toggle" id="password-toggle">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="login-submit-btn">
+                    Sign In <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <form class="login-form hidden" id="signup-form">
+                <div class="signup-photo-upload">
+                    <div class="signup-avatar-preview" id="signup-avatar-preview">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <label class="signup-photo-btn" for="signup-photo-input">
+                        <i class="fas fa-camera"></i> Add Photo
+                    </label>
+                    <input type="file" accept="image/*" id="signup-photo-input" class="hidden">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="signup-name" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="signup-email" placeholder="you@email.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-input" id="signup-phone" placeholder="080X XXX XXXX">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div class="password-field">
+                        <input type="password" class="form-input" id="signup-password" placeholder="Create a password">
+                        <button type="button" class="password-toggle" id="signup-password-toggle">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="signup-submit-btn">
+                    Create Account <i class="fas fa-user-plus"></i>
+                </button>
+            </form>
+
+            <div class="login-divider" id="login-divider"><span>or</span></div>
+
+            <button class="biometric-btn" id="biometric-login-btn">
+                <i class="fas fa-fingerprint"></i> Sign in with Face ID
+            </button>
+
+          
+
+        </div>
+    </div>
+
+    <div class="app-shell hidden" id="app-shell">
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">KW</div>
+                <div class="logo-text">
+                    <h1>KsWave</h1>
+                    <p>Your financial freedom</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="notification-wrap">
+                    <button class="icon-btn" id="notification-btn" aria-label="Notifications">
+                        <i class="far fa-bell"></i>
+                        <div class="notification-dot" id="notification-dot"></div>
+                    </button>
+                    <div class="notification-panel" id="notification-panel">
+                        <div class="notification-panel-header">
+                            <h3>Notifications</h3>
+                            <button class="mark-read-btn" id="mark-all-read">Mark all read</button>
+                        </div>
+                        <div class="notification-list" id="notification-list"></div>
+                    </div>
+                </div>
+                <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-sun"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <main>
+            <div class="tab-content active" id="home-tab">
+                <div class="card-container" id="card-container">
+                    <div class="card" id="card">
+                        <!-- Front -->                                                
+                        <div class="card-face card-front">
+                            <div class="card-header">
+                                <div class="balance-info">
+                                    <h3>Total Balance</h3>
+                                    <div class="balance-amount">
+                                        <h2 id="balance-amount">₦1,847,250.50</h2>
+                                        <button class="icon-btn" id="toggle-balance">
+                                            <i class="far fa-eye-slash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-icon">
+                                    <i class="far fa-credit-card"></i>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-number">5399 8372 6184 9205</p>
+                                <div class="card-details">
+                                    <div class="card-holder">
+                                        <h4>Card Holder</h4>
+                                        <p>CHIOMA CHRISTIANA</p>
+                                    </div>
+                                    <div class="card-expiry">
+                                        <h4>Expires</h4>
+                                        <p>12/27</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-face card-back">
+                            <div class="card-strip"></div>
+                            <div class="card-cvv">
+                                <h4>CVV</h4>
+                                <p>•••</p>
+                            </div>
+                            <div class="card-footer">
+                                <p>Valid Thru: 12/27</p>
+                                <p>Mastercard</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="action-btn" data-action="transfer">
+                        <div class="action-icon" style="background: linear-gradient(to bottom right, var(--accent-purple), var(--accent-pink));">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                        <span class="action-name">Transfer</span>
+                    </button>
+                    <button class="action-btn" data-action="airtime">
+                        <div class="action-icon" style="background: linear-gradient(to bottom right, var(--accent-blue), var(--accent-cyan));">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <span class="action-name">Airtime</span>
+                    </button>
+                    <button class="action-btn" data-action="data">
+                        <div class="action-icon" style="background: linear-gradient(to bottom right, var(--accent-green), var(--accent-teal));">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <span class="action-name">Data</span>
+                    </button>
+                    <button class="action-btn" data-action="bills">
+                        <div class="action-icon" style="background: linear-gradient(to bottom right, var(--accent-orange), var(--accent-red));">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <span class="action-name">Bills</span>
+                    </button>
+                </div>
+
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon" style="background: linear-gradient(to bottom right, var(--accent-green), var(--accent-teal));">
+                                <i class="fas fa-arrow-down-left"></i>
+                            </div>
+                            <span class="stat-label">Income</span>
+                        </div>
+                        <p class="stat-amount" style="color: var(--accent-green);">₦505,000</p>
+                        <p class="stat-change" style="color: var(--accent-green);">+12.5% this month</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon" style="background: linear-gradient(to bottom right, var(--accent-red), var(--accent-orange));">
+                                <i class="fas fa-arrow-up-right"></i>
+                            </div>
+                            <span class="stat-label">Expenses</span>
+                        </div>
+                        <p class="stat-amount" style="color: var(--accent-red);">₦31,970</p>
+                        <p class="stat-change" style="color: var(--accent-red);">-5.2% this month</p>
+                    </div>
+                </div>
+
+                <div class="investments">
+                    <div class="section-header">
+                        <h3 class="section-title">Investments</h3>
+                        <button class="view-all" id="investments-view-all">
+                            View All <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="investment-list">
+                        <div class="investment-item">
+                            <div class="investment-content">
+                                <div class="investment-info">
+                                    <div class="investment-icon" style="background: linear-gradient(to bottom right, var(--accent-blue), var(--accent-cyan));">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div>
+                                        <p class="investment-name">Tech Stocks</p>
+                                        <p class="investment-amount">₦450,000</p>
+                                    </div>
+                                </div>
+                                <div class="investment-roi">
+                                    <p class="investment-growth">+12.5%</p>
+                                    <p class="investment-label">ROI</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="investment-item">
+                            <div class="investment-content">
+                                <div class="investment-info">
+                                    <div class="investment-icon" style="background: linear-gradient(to bottom right, var(--accent-green), var(--accent-teal));">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div>
+                                        <p class="investment-name">Real Estate</p>
+                                        <p class="investment-amount">₦850,000</p>
+                                    </div>
+                                </div>
+                                <div class="investment-roi">
+                                    <p class="investment-growth">+8.2%</p>
+                                    <p class="investment-label">ROI</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="investment-item">
+                            <div class="investment-content">
+                                <div class="investment-info">
+                                    <div class="investment-icon" style="background: linear-gradient(to bottom right, var(--accent-purple), var(--accent-pink));">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div>
+                                        <p class="investment-name">Crypto</p>
+                                        <p class="investment-amount">₦320,000</p>
+                                    </div>
+                                </div>
+                                <div class="investment-roi">
+                                    <p class="investment-growth">+24.8%</p>
+                                    <p class="investment-label">ROI</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="transactions">
+                    <div class="section-header">
+                        <h3 class="section-title">Recent Transactions</h3>
+                        <button class="view-all" id="transactions-view-all">
+                            View All <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="transaction-search hidden" id="transaction-search">
+                        <div class="search-input-wrap">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="transaction-search-input" placeholder="Search transactions">
+                        </div>
+                        <div class="transaction-filter-chips" id="transaction-filter-chips">
+                            <button class="filter-chip active" data-filter="all">All</button>
+                            <button class="filter-chip" data-filter="income">Income</button>
+                            <button class="filter-chip" data-filter="expense">Expense</button>
+                        </div>
+                    </div>
+                    <div class="transaction-list" id="transaction-list">
+
+                    </div>
+                    <p class="transaction-empty hidden" id="transaction-empty">No transactions match your search.</p>
+                </div>
+            </div>
+
+<div class="tab-content" id="cards-tab">
+    <div class="section">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">My Cards</h2>
+                <p class="text-secondary">Manage your virtual and physical cards</p>
+            </div>
+            <button class="add-card-btn" id="add-card-btn">
+                <i class="fas fa-plus"></i>
+                Add Card
+            </button>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card-item active">
+                <div class="card-header">
+                    <div class="card-badge primary">Primary</div>
+                    <div class="card-actions">
+                        <button class="card-action-btn" title="Freeze">
+                            <i class="fas fa-snowflake"></i>
+                        </button>
+                        <button class="card-action-btn" title="Settings">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-number">5399 8372 6184 9205</div>
+                <div class="cards-details">
+                    <div class="card-holder">
+                        <span>Card Holder</span>
+                        <strong>CHIOMA CHRISTIANA</strong>
+                    </div>
+                    <div class="card-expiry">
+                        <span>Expires</span>
+                        <strong>12/27</strong>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="card-type">
+                        <i class="fab fa-cc-mastercard"></i>
+                        Mastercard
+                    </div>
+                    <div class="card-balance">₦1,847,250.50</div>
+                </div>
+            </div>
+
+            <div class="card-item virtual">
+                <div class="card-header">
+                    <div class="card-badge virtual">Virtual</div>
+                    <div class="card-actions">
+                        <button class="card-action-btn" title="Freeze">
+                            <i class="fas fa-snowflake"></i>
+                        </button>
+                        <button class="card-action-btn" title="Settings">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-number">4485 1298 7634 5821</div>
+                <div class="cards-details">
+                    <div class="card-holder">
+                        <span>Card Holder</span>
+                        <strong>CHIOMA CHRISTIANA</strong>
+                    </div>
+                    <div class="card-expiry">
+                        <span>Expires</span>
+                        <strong>09/26</strong>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="card-type">
+                        <i class="fab fa-cc-visa"></i>
+                        Visa
+                    </div>
+                    <div class="card-balance">₦250,000.00</div>
+                </div>
+            </div>
+
+            <div class="card-item business">
+                <div class="card-header">
+                    <div class="card-badge business">Business</div>
+                    <div class="card-actions">
+                        <button class="card-action-btn" title="Freeze">
+                            <i class="fas fa-snowflake"></i>
+                        </button>
+                        <button class="card-action-btn" title="Settings">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-number">3782 8224 6310 005</div>
+                <div class="cards-details">
+                    <div class="card-holder">
+                        <span>Card Holder</span>
+                        <strong>KRISTY ENTERPRISES</strong>
+                    </div>
+                    <div class="card-expiry">
+                        <span>Expires</span>
+                        <strong>03/28</strong>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="card-type">
+                        <i class="fab fa-cc-amex"></i>
+                        Amex
+                    </div>
+                    <div class="card-balance">₦3,450,000.00</div>
+                </div>
+            </div>
+
+            <div class="card-item add-new" id="add-new-card">
+                <div class="add-card-content">
+                    <div class="add-card-icon">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <h3>Add New Card</h3>
+                    <p>Create a virtual or physical card</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-management">
+            <div class="management-section">
+                <h3 class="management-title">Card Controls</h3>
+                <div class="control-grid">
+                    <div class="control-item">
+                        <div class="control-icon">
+                            <i class="fas fa-snowflake"></i>
+                        </div>
+                        <div class="control-info">
+                            <h4>Freeze Card</h4>
+                            <p>Temporarily block your card</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="control-item">
+                        <div class="control-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="control-info">
+                            <h4>Online Payments</h4>
+                            <p>Enable/disable online transactions</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="control-item">
+                        <div class="control-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="control-info">
+                            <h4>POS Transactions</h4>
+                            <p>Enable/disable POS payments</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="control-item">
+                        <div class="control-icon">
+                            <i class="fas fa-plane"></i>
+                        </div>
+                        <div class="control-info">
+                            <h4>International Use</h4>
+                            <p>Enable/disable foreign transactions</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="management-section">
+                <h3 class="management-title">Spending Limits</h3>
+                <div class="limit-cards">
+                    <div class="limit-card">
+                        <div class="limit-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="limit-info">
+                            <h4>Daily POS Limit</h4>
+                            <p class="limit-amount">₦150,000</p>
+                            <p class="limit-used">₦45,000 used today</p>
+                        </div>
+                        <div class="limit-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 30%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="limit-card">
+                        <div class="limit-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <div class="limit-info">
+                            <h4>Online Limit</h4>
+                            <p class="limit-amount">₦500,000</p>
+                            <p class="limit-used">₦120,000 used today</p>
+                        </div>
+                        <div class="limit-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 24%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="management-section">
+                <h3 class="management-title">Recent Card Transactions</h3>
+                <div class="card-transactions">
+                    <div class="card-transaction-item">
+                        <div class="transaction-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h4>Amazon Purchase</h4>
+                            <p>Today • Online Shopping</p>
+                        </div>
+                        <div class="transaction-amount negative">
+                            -₦45,200
+                        </div>
+                    </div>
+                    
+                    <div class="card-transaction-item">
+                        <div class="transaction-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h4>Restaurant Payment</h4>
+                            <p>Yesterday • Dining</p>
+                        </div>
+                        <div class="transaction-amount negative">
+                            -₦18,500
+                        </div>
+                    </div>
+                    
+                    <div class="card-transaction-item">
+                        <div class="transaction-icon">
+                            <i class="fas fa-gas-pump"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h4>Fuel Station</h4>
+                            <p>2 days ago • Transportation</p>
+                        </div>
+                        <div class="transaction-amount negative">
+                            -₦12,000
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="tab-content" id="analytics-tab">
+    <div class="section">
+        <div class="analytics-header">
+            <div>
+                <h2 class="section-title">Analytics</h2>
+                <p class="text-secondary">Track your spending and income patterns</p>
+            </div>
+            <div class="time-filter">
+                <select class="filter-select" id="time-filter">
+                    <option value="week">This Week</option>
+                    <option value="month" selected>This Month</option>
+                    <option value="quarter">This Quarter</option>
+                    <option value="year">This Year</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon income">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    <div class="metric-trend positive">
+                        <i class="fas fa-arrow-up"></i>
+                        12.5%
+                    </div>
+                </div>
+                <div class="metric-info">
+                    <h3 class="metric-value">₦505,000</h3>
+                    <p class="metric-label">Total Income</p>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon expense">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <div class="metric-trend negative">
+                        <i class="fas fa-arrow-up"></i>
+                        8.2%
+                    </div>
+                </div>
+                <div class="metric-info">
+                    <h3 class="metric-value">₦187,300</h3>
+                    <p class="metric-label">Total Expenses</p>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon savings">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <div class="metric-trend positive">
+                        <i class="fas fa-arrow-up"></i>
+                        15.3%
+                    </div>
+                </div>
+                <div class="metric-info">
+                    <h3 class="metric-value">₦317,700</h3>
+                    <p class="metric-label">Net Savings</p>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon investment">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="metric-trend positive">
+                        <i class="fas fa-arrow-up"></i>
+                        24.8%
+                    </div>
+                </div>
+                <div class="metric-info">
+                    <h3 class="metric-value">₦1,620,000</h3>
+                    <p class="metric-label">Investments</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Income vs Expenses</h3>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <span class="legend-color income"></span>
+                            <span>Income</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color expense"></span>
+                            <span>Expenses</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="incomeExpenseChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Spending by Category</h3>
+                    <div class="chart-actions">
+                        <button class="chart-action-btn active" data-period="month">M</button>
+                        <button class="chart-action-btn" data-period="quarter">Q</button>
+                        <button class="chart-action-btn" data-period="year">Y</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="spendingChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card full-width">
+                <div class="chart-header">
+                    <h3 class="chart-title">Monthly Financial Trend</h3>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <span class="legend-color income"></span>
+                            <span>Income</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color expense"></span>
+                            <span>Expenses</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color savings"></span>
+                            <span>Savings</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="monthlyTrendChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Budget Progress</h3>
+                    <span class="budget-remaining">₦112,700 left</span>
+                </div>
+                <div class="budget-list">
+                    <div class="budget-item">
+                        <div class="budget-info">
+                            <div class="budget-category">
+                                <span class="budget-color" style="background: var(--accent-purple);"></span>
+                                <span>Food & Dining</span>
+                            </div>
+                            <span class="budget-amount">₦45,000 / ₦60,000</span>
+                        </div>
+                        <div class="budget-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%; background: var(--accent-purple);"></div>
+                            </div>
+                            <span class="budget-percent">75%</span>
+                        </div>
+                    </div>
+
+                    <div class="budget-item">
+                        <div class="budget-info">
+                            <div class="budget-category">
+                                <span class="budget-color" style="background: var(--accent-blue);"></span>
+                                <span>Transportation</span>
+                            </div>
+                            <span class="budget-amount">₦28,000 / ₦40,000</span>
+                        </div>
+                        <div class="budget-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 70%; background: var(--accent-blue);"></div>
+                            </div>
+                            <span class="budget-percent">70%</span>
+                        </div>
+                    </div>
+
+                    <div class="budget-item">
+                        <div class="budget-info">
+                            <div class="budget-category">
+                                <span class="budget-color" style="background: var(--accent-green);"></span>
+                                <span>Entertainment</span>
+                            </div>
+                            <span class="budget-amount">₦15,000 / ₦25,000</span>
+                        </div>
+                        <div class="budget-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%; background: var(--accent-green);"></div>
+                            </div>
+                            <span class="budget-percent">60%</span>
+                        </div>
+                    </div>
+
+                    <div class="budget-item">
+                        <div class="budget-info">
+                            <div class="budget-category">
+                                <span class="budget-color" style="background: var(--accent-orange);"></span>
+                                <span>Shopping</span>
+                            </div>
+                            <span class="budget-amount">₦52,300 / ₦50,000</span>
+                        </div>
+                        <div class="budget-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 105%; background: var(--accent-orange);"></div>
+                            </div>
+                            <span class="budget-percent over-budget">105%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Financial Health</h3>
+                    <div class="health-score">
+                        <div class="score-circle">
+                            <span class="score-value">78</span>
+                            <span class="score-label">Good</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="health-metrics">
+                    <div class="health-metric">
+                        <span class="metric-name">Savings Rate</span>
+                        <span class="metric-value positive">32%</span>
+                    </div>
+                    <div class="health-metric">
+                        <span class="metric-name">Debt Ratio</span>
+                        <span class="metric-value positive">18%</span>
+                    </div>
+                    <div class="health-metric">
+                        <span class="metric-name">Investment Ratio</span>
+                        <span class="metric-value positive">45%</span>
+                    </div>
+                    <div class="health-metric">
+                        <span class="metric-name">Emergency Fund</span>
+                        <span class="metric-value positive">6 mo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="insights-section">
+            <h3 class="section-title">Spending Insights</h3>
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <div class="insight-icon">
+                        <i class="fas fa-arrow-trend-up"></i>
+                    </div>
+                    <div class="insight-content">
+                        <h4>Food Spending Up</h4>
+                        <p>Your food expenses increased by 15% compared to last month</p>
+                        <span class="insight-tag">Trending Up</span>
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-icon">
+                        <i class="fas fa-arrow-trend-down"></i>
+                    </div>
+                    <div class="insight-content">
+                        <h4>Transport Savings</h4>
+                        <p>You saved ₦8,500 on transportation this month</p>
+                        <span class="insight-tag positive">Good Job!</span>
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="insight-content">
+                        <h4>Budget Tip</h4>
+                        <p>Consider reducing entertainment spending by 10% to meet your savings goal</p>
+                        <span class="insight-tag">Suggestion</span>
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="insight-content">
+                        <h4>Investment Opportunity</h4>
+                        <p>You have ₦120,000 available for additional investments</p>
+                        <span class="insight-tag positive">Opportunity</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="tab-content" id="settings-tab">
+    <div class="section">
+        <div class="settings-header">
+            <div>
+                <h2 class="section-title">Settings</h2>
+                <p class="text-secondary">Manage your account preferences</p>
+            </div>
+            <div class="settings-actions">
+                <button class="settings-action-btn" id="export-data">
+                    <i class="fas fa-download"></i>
+                    Export Data
+                </button>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h3 class="settings-section-title">Profile</h3>
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <div class="profile-avatar-slot" id="profile-avatar-slot"></div>
+                        <div class="avatar-edit" id="avatar-edit-btn">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <input type="file" accept="image/*" id="avatar-edit-input" class="hidden">
+                    </div>
+                    <div class="profile-info">
+                        <h3 class="profile-name">CHIOMA CHRISTIANA</h3>
+                        <p class="profile-email">kstiana1@gmail.com</p>
+                        <p class="profile-member">Member since July 2024</p>
+                    </div>
+                    <button class="edit-profile-btn" id="edit-profile">
+                        <i class="fas fa-edit"></i>
+                        Edit Profile
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h3 class="settings-section-title">Security</h3>
+            <div class="settings-grid">
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-fingerprint"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">Biometric Login</h4>
+                            <p class="setting-description">Use fingerprint or face ID to login</p>
+                        </div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="biometric-login" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">Two-Factor Authentication</h4>
+                            <p class="setting-description">Add an extra layer of security</p>
+                        </div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="two-factor-auth">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">Auto Logout</h4>
+                            <p class="setting-description">Automatically logout after 15 minutes</p>
+                        </div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="auto-logout" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item clickable" id="change-password">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">Change Password</h4>
+                            <p class="setting-description">Update your login password</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+
+                <div class="setting-item clickable" id="login-activity">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">Login Activity</h4>
+                            <p class="setting-description">View recent login attempts</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h3 class="settings-section-title">Notifications</h3>
+            <div class="settings-grid">
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">Push Notifications</h4>
+                            <p class="setting-description">Receive app notifications</p>
+                        </div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="push-notifications" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">Email Notifications</h4>
+                            <p class="setting-description">Receive email updates</p>
+                        </div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="email-notifications" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-sms"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">SMS Alerts</h4>
+                            <p class="setting-description">Receive text message alerts</p>
+                        </div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="sms-alerts">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">Transaction Alerts</h4>
+                            <p class="setting-description">Get notified for all transactions</p>
+                        </div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="transaction-alerts" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h3 class="settings-section-title">Preferences</h3>
+            <div class="settings-grid">
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">Language</h4>
+                            <p class="setting-description">English (US)</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-money-bill"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">Currency</h4>
+                            <p class="setting-description">Nigerian Naira (₦)</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">Financial Reports</h4>
+                            <p class="setting-description">Monthly summary reports</p>
+                        </div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="financial-reports" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-broom"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">Auto-Categorization</h4>
+                            <p class="setting-description">Automatically categorize transactions</p>
+                        </div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="auto-categorization" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h3 class="settings-section-title">Privacy & Data</h3>
+            <div class="settings-grid">
+                <div class="setting-item clickable" id="privacy-policy">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">Privacy Policy</h4>
+                            <p class="setting-description">How we protect your data</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+
+                <div class="setting-item clickable" id="terms-of-service">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">Terms of Service</h4>
+                            <p class="setting-description">App usage terms and conditions</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+
+                <div class="setting-item clickable" id="data-export">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">Data Export</h4>
+                            <p class="setting-description">Download your personal data</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+
+                <div class="setting-item clickable" id="delete-account">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-trash-alt"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">Delete Account</h4>
+                            <p class="setting-description">Permanently delete your account</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h3 class="settings-section-title">Support</h3>
+            <div class="settings-grid">
+                <div class="setting-item clickable" id="help-center">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">Help Center</h4>
+                            <p class="setting-description">Get help with common issues</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+
+                <div class="setting-item clickable" id="contact-support">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">Contact Support</h4>
+                            <p class="setting-description">Reach out to our support team</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+
+                <div class="setting-item clickable" id="report-bug">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-bug"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">Report a Bug</h4>
+                            <p class="setting-description">Found an issue? Let us know</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+
+                <div class="setting-item clickable" id="feature-request">
+                    <div class="setting-info">
+                        <div class="setting-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div>
+                            <h4 class="setting-title">Request a Feature</h4>
+                            <p class="setting-description">Suggest new features</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h3 class="settings-section-title">About</h3>
+            <div class="app-info-card">
+                <div class="app-info-item">
+                    <span class="info-label">App Version</span>
+                    <span class="info-value">1.4.2</span>
+                </div>
+                <div class="app-info-item">
+                    <span class="info-label">Build Number</span>
+                    <span class="info-value">2025.03.145</span>
+                </div>
+                <div class="app-info-item">
+                    <span class="info-label">Last Updated</span>
+                    <span class="info-value">December 1, 2025</span>
+                </div>
+                <div class="app-info-item">
+                    <span class="info-label">Developer</span>
+                    <span class="info-value">KsWave Technologies</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h3 class="settings-section-title danger">Danger Zone</h3>
+            <div class="danger-zone">
+                <div class="danger-item">
+                    <div class="danger-info">
+                        <h4 class="danger-title">Clear All Data</h4>
+                        <p class="danger-description">Permanently delete all your transactions and data</p>
+                    </div>
+                    <button class="danger-btn" id="clear-data">
+                        Clear Data
+                    </button>
+                </div>
+                
+                <div class="danger-item">
+                    <div class="danger-info">
+                        <h4 class="danger-title">Delete Account</h4>
+                        <p class="danger-description">Permanently delete your account and all data</p>
+                    </div>
+                    <button class="danger-btn delete" id="delete-account-btn">
+                        Delete Account
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="logout-section">
+            <button class="logout-btn" id="logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                Log Out
+            </button>
+            <p class="logout-info">You'll need to login again to access your account</p>
+        </div>
+    </div>
+</div>
+        </main>
+    </div>
+
+    <div class="modal" id="transfer-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Send Money</h3>
+                <button class="close-btn" id="close-transfer-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Account Number</label>
+                    <input type="text" class="form-input" placeholder="Enter account number">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Amount</label>
+                    <div class="amount-input">
+                        <span class="currency-symbol">₦</span>
+                        <input type="number" class="form-input" id="transfer-amount" placeholder="0.00">
+                    </div>
+                </div>
+                <div class="quick-amounts">
+                    <button class="amount-btn" data-amount="5000">₦5,000</button>
+                    <button class="amount-btn" data-amount="10000">₦10,000</button>
+                    <button class="amount-btn" data-amount="20000">₦20,000</button>
+                    <button class="amount-btn" data-amount="50000">₦50,000</button>
+                </div>
+                <button class="submit-btn" id="send-money-btn">
+    Send Money <i class="fas fa-paper-plane"></i>
+</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="service-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="service-modal-title">Buy Airtime</h3>
+                <button class="close-btn" id="close-service-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Network</label>
+                    <div class="network-grid" id="network-grid">
+                        <button class="network-btn" data-network="MTN">MTN</button>
+                        <button class="network-btn" data-network="Airtel">Airtel</button>
+                        <button class="network-btn" data-network="Glo">Glo</button>
+                        <button class="network-btn" data-network="9mobile">9mobile</button>
+                    </div>
+                </div>
+                <div class="form-group" id="service-phone-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-input" id="service-phone" placeholder="080X XXX XXXX">
+                </div>
+                <div class="form-group hidden" id="service-biller-group">
+                    <label class="form-label">Biller</label>
+                    <select class="form-input" id="service-biller">
+                        <option value="Electricity - EKEDC">Electricity - EKEDC</option>
+                        <option value="Cable TV - DSTV">Cable TV - DSTV</option>
+                        <option value="Internet - Spectranet">Internet - Spectranet</option>
+                        <option value="Water Corporation">Water Corporation</option>
+                    </select>
+                </div>
+                <div class="form-group hidden" id="service-account-group">
+                    <label class="form-label">Meter / Account Number</label>
+                    <input type="text" class="form-input" id="service-account" placeholder="Enter meter or account number">
+                </div>
+                <div class="form-group hidden" id="service-plan-group">
+                    <label class="form-label">Data Plan</label>
+                    <div class="plan-grid" id="plan-grid">
+                        <button class="plan-btn" data-plan="1GB - 30 Days" data-price="1000">
+                            <span class="plan-size">1GB</span>
+                            <span class="plan-duration">30 Days</span>
+                            <span class="plan-price">₦1,000</span>
+                        </button>
+                        <button class="plan-btn" data-plan="2GB - 30 Days" data-price="1800">
+                            <span class="plan-size">2GB</span>
+                            <span class="plan-duration">30 Days</span>
+                            <span class="plan-price">₦1,800</span>
+                        </button>
+                        <button class="plan-btn" data-plan="5GB - 30 Days" data-price="3500">
+                            <span class="plan-size">5GB</span>
+                            <span class="plan-duration">30 Days</span>
+                            <span class="plan-price">₦3,500</span>
+                        </button>
+                        <button class="plan-btn" data-plan="10GB - 30 Days" data-price="6000">
+                            <span class="plan-size">10GB</span>
+                            <span class="plan-duration">30 Days</span>
+                            <span class="plan-price">₦6,000</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group" id="service-amount-group">
+                    <label class="form-label">Amount</label>
+                    <div class="amount-input">
+                        <span class="currency-symbol">₦</span>
+                        <input type="number" class="form-input" id="service-amount" placeholder="0.00">
+                    </div>
+                    <div class="quick-amounts" id="service-quick-amounts">
+                        <button class="amount-btn" data-amount="500">₦500</button>
+                        <button class="amount-btn" data-amount="1000">₦1,000</button>
+                        <button class="amount-btn" data-amount="2000">₦2,000</button>
+                        <button class="amount-btn" data-amount="5000">₦5,000</button>
+                    </div>
+                </div>
+                <button class="submit-btn" id="service-submit-btn">
+                    Continue <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="success-modal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3 class="success-title" id="success-title">Transfer Successful!</h3>
+            <p class="success-message" id="success-message">₦0.00 sent successfully</p>
+            <div class="success-icons">
+    <span class="success-icons">
+        <i class="fas fa-check-circle"></i>
+    </span>
+    <span class="success-icons">
+        <i class="fas fa-star"></i>
+    </span>
+    <span class="success-icons">
+        <i class="fas fa-coins"></i>
+    </span>
+    <span class="success-icons">
+        <i class="fas fa-rocket"></i>
+    </span>
+</div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <div class="nav-items">
+            <button class="nav-btn active" data-tab="home">
+                <i class="fas fa-home"></i>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-btn" data-tab="cards">
+                <i class="far fa-credit-card"></i>
+                <span class="nav-label">Cards</span>
+            </button>
+            <button class="nav-btn" data-tab="analytics">
+                <i class="fas fa-chart-pie"></i>
+                <span class="nav-label">Analytics</span>
+            </button>
+            <button class="nav-btn" data-tab="settings">
+                <i class="fas fa-cog"></i>
+                <span class="nav-label">Settings</span>
+            </button>
+        </div>
+    </nav>
+    </div>
+<script>
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+            .then(registration => {
+                console.log('Service Worker registered with scope:', registration.scope);
+            })
+            .catch(error => {
+                console.log('Service Worker registration failed:', error);
+            });
+    });
+}
+</script>
+    <script src="script.js"></script>
+</body>
+</html>
