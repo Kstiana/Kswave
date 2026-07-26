@@ -152,7 +152,7 @@
                                 <div class="card-details">
                                     <div class="card-holder">
                                         <h4>Card Holder</h4>
-                                        <p>CHIOMA CHRISTIANA</p>
+                                        <p id="dashboard-card-holder-name">CHIOMA CHRISTIANA</p>
                                     </div>
                                     <div class="card-expiry">
                                         <h4>Expires</h4>
@@ -1305,6 +1305,16 @@
                 </button>
             </div>
             <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Bank</label>
+                    <button type="button" class="bank-select-btn" id="select-bank-btn" onclick="showBankSelectModal()">
+                        <span class="bank-select-btn-content" id="select-bank-btn-content">
+                            <i class="fas fa-university"></i>
+                            <span>Select Bank</span>
+                        </span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
                 <div class="form-group">
                     <label class="form-label">Account Number</label>
                     <input type="text" class="form-input" placeholder="Enter account number">

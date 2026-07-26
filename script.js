@@ -1,3 +1,17 @@
+const NIGERIAN_BANKS = [
+    'Access Bank', 'Citibank Nigeria', 'Ecobank Nigeria', 'Fidelity Bank',
+    'First Bank of Nigeria', 'First City Monument Bank (FCMB)', 'Globus Bank',
+    'Guaranty Trust Bank (GTBank)', 'Heritage Bank', 'Jaiz Bank', 'Keystone Bank',
+    'Kuda Bank', 'Lotus Bank', 'Moniepoint MFB', 'Opay (Paycom)', 'Optimus Bank',
+    'PalmPay', 'Parallex Bank', 'Parkway - ReadyCash', 'Polaris Bank',
+    'Premium Trust Bank', 'Providus Bank', 'Signature Bank', 'Stanbic IBTC Bank',
+    'Standard Chartered Bank', 'Sterling Bank', 'SunTrust Bank', 'Suntrust Bank',
+    'Taj Bank', 'Titan Trust Bank', 'Union Bank of Nigeria', 'United Bank for Africa (UBA)',
+    'Unity Bank', 'VFD Microfinance Bank', 'Wema Bank', 'Zenith Bank'
+];
+
+let selectedBank = null;
+
 const transactions = [
     { 
         id: 1, 
@@ -282,6 +296,9 @@ function applyUserToUI(account) {
     document.querySelectorAll('.card-holder strong').forEach(el => {
         el.textContent = account.name.toUpperCase();
     });
+
+    const dashboardCardHolder = document.getElementById('dashboard-card-holder-name');
+    if (dashboardCardHolder) dashboardCardHolder.textContent = account.name.toUpperCase();
 }
 
 function completeLogin(account) {
@@ -831,6 +848,67 @@ function setTransferAmount(amount) {
     transferAmountInput.value = amount;
 }
 
+function showBankSelectModal() {
+    const modal = document.createElement('div');
+    modal.className = 'modal active';
+    modal.innerHTML = `
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Select Bank</h3>
+                <button class="close-btn" onclick="this.closest('.modal').remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="search-input-wrap">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="bank-search-input" placeholder="Search for a bank">
+                </div>
+                <div class="bank-list" id="bank-list"></div>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+
+    renderBankList('');
+
+    const searchInput = document.getElementById('bank-search-input');
+    searchInput.addEventListener('input', () => renderBankList(searchInput.value));
+    searchInput.focus();
+}
+
+function renderBankList(query) {
+    const listEl = document.getElementById('bank-list');
+    if (!listEl) return;
+
+    const q = query.trim().toLowerCase();
+    const matches = q ? NIGERIAN_BANKS.filter(bank => bank.toLowerCase().includes(q)) : NIGERIAN_BANKS;
+
+    if (!matches.length) {
+        listEl.innerHTML = `<div class="bank-list-empty">No banks found for "${query}"</div>`;
+        return;
+    }
+
+    listEl.innerHTML = matches.map(bank => `
+        <button type="button" class="bank-list-item" onclick="selectBank(this, '${bank.replace(/'/g, "\\'")}')">
+            <span class="bank-list-item-icon">${bank.charAt(0)}</span>
+            <span class="bank-list-item-name">${bank}</span>
+            ${selectedBank === bank ? '<i class="fas fa-check bank-list-item-check"></i>' : ''}
+        </button>
+    `).join('');
+}
+
+function selectBank(btn, bankName) {
+    selectedBank = bankName;
+
+    const btnContent = document.getElementById('select-bank-btn-content');
+    if (btnContent) {
+        btnContent.innerHTML = `<i class="fas fa-university"></i><span>${bankName}</span>`;
+    }
+
+    btn.closest('.modal').remove();
+}
+
 function displaySuccessModal(title, message) {
     const successTitle = document.getElementById('success-title');
     if (successTitle) successTitle.textContent = title;
@@ -847,9 +925,16 @@ function handleTransfer() {
         transferModal.classList.remove('active');
 
         setTimeout(() => {
-            displaySuccessModal('Transfer Successful!', `₦${parseFloat(transferAmount).toLocaleString()} sent successfully`);
+            const bankLabel = selectedBank ? ` to ${selectedBank}` : '';
+            displaySuccessModal('Transfer Successful!', `₦${parseFloat(transferAmount).toLocaleString()} sent successfully${bankLabel}`);
             transferAmount = '';
             transferAmountInput.value = '';
+            selectedBank = null;
+
+            const btnContent = document.getElementById('select-bank-btn-content');
+            if (btnContent) {
+                btnContent.innerHTML = `<i class="fas fa-university"></i><span>Select Bank</span>`;
+            }
         }, 500);
     }
 }
@@ -966,9 +1051,114 @@ function handleCardAction(action, cardElement) {
             showToast(`Card ${isFrozen ? 'frozen' : 'unfrozen'}`);
             break;
         case 'settings':
-            showToast('Card settings opened');
+            showCardSettingsModal(cardElement);
             break;
     }
+}
+
+function showCardSettingsModal(cardElement) {
+    const nameEl = cardElement.querySelector('.card-holder strong');
+    const currentName = nameEl ? nameEl.textContent : '';
+    const cardNumber = cardElement.querySelector('.card-number')?.textContent || '';
+    const isFrozen = cardElement.classList.contains('frozen');
+    const isInternational = cardElement.classList.contains('intl-enabled');
+    const isOnline = !cardElement.classList.contains('online-disabled');
+
+    const modal = document.createElement('div');
+    modal.className = 'modal active';
+    modal.innerHTML = `
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Card Settings</h3>
+                <button class="close-btn" onclick="this.closest('.modal').remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Card Number</label>
+                    <input type="text" class="form-input" value="${cardNumber}" disabled>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Card Nickname</label>
+                    <input type="text" class="form-input" id="card-settings-name" value="${currentName}" placeholder="Enter card nickname">
+                </div>
+
+                <div class="control-grid" style="margin-top: var(--space-md);">
+                    <div class="control-item">
+                        <div class="control-icon">
+                            <i class="fas fa-snowflake"></i>
+                        </div>
+                        <div class="control-info">
+                            <h4>Freeze Card</h4>
+                            <p>Temporarily block this card</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="card-settings-freeze" ${isFrozen ? 'checked' : ''}>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="control-item">
+                        <div class="control-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="control-info">
+                            <h4>Online Payments</h4>
+                            <p>Enable/disable online transactions</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="card-settings-online" ${isOnline ? 'checked' : ''}>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="control-item">
+                        <div class="control-icon">
+                            <i class="fas fa-plane"></i>
+                        </div>
+                        <div class="control-info">
+                            <h4>International Use</h4>
+                            <p>Enable/disable foreign transactions</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="card-settings-intl" ${isInternational ? 'checked' : ''}>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <button class="submit-btn" style="margin-top: var(--space-lg);" onclick="saveCardSettings(this.closest('.modal'))">
+    Save Changes <i class="fas fa-save"></i>
+</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+
+    modal._cardElement = cardElement;
+}
+
+function saveCardSettings(modal) {
+    const cardElement = modal._cardElement;
+    if (!cardElement) { modal.remove(); return; }
+
+    const nameInput = document.getElementById('card-settings-name');
+    const freezeInput = document.getElementById('card-settings-freeze');
+    const onlineInput = document.getElementById('card-settings-online');
+    const intlInput = document.getElementById('card-settings-intl');
+
+    const nameEl = cardElement.querySelector('.card-holder strong');
+    if (nameEl && nameInput && nameInput.value.trim()) {
+        nameEl.textContent = nameInput.value.trim().toUpperCase();
+    }
+
+    cardElement.classList.toggle('frozen', freezeInput ? freezeInput.checked : false);
+    cardElement.classList.toggle('online-disabled', onlineInput ? !onlineInput.checked : false);
+    cardElement.classList.toggle('intl-enabled', intlInput ? intlInput.checked : false);
+
+    showToast('Card settings updated');
+    modal.remove();
 }
 
 function handleAddCard(modal) {

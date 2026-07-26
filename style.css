@@ -2399,6 +2399,115 @@ input:checked + .slider:before {
     position: relative;
 }
 
+.bank-select-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    color: var(--text-primary);
+    font-size: clamp(0.875rem, 3vw, 1rem);
+    cursor: pointer;
+    transition: box-shadow var(--transition-normal), border-color var(--transition-normal);
+}
+
+.bank-select-btn:hover {
+    border-color: var(--accent-purple);
+}
+
+.bank-select-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--accent-purple);
+}
+
+.bank-select-btn-content {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bank-select-btn-content i {
+    color: var(--accent-purple);
+    flex-shrink: 0;
+}
+
+.bank-select-btn > i {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+.bank-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    max-height: 320px;
+    overflow-y: auto;
+    margin-top: var(--space-md);
+}
+
+.bank-list-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    width: 100%;
+    background: none;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: var(--space-sm) var(--space-md);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--transition-normal);
+}
+
+.bank-list-item:hover {
+    background: var(--bg-secondary);
+}
+
+.bank-list-item-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(to bottom right, var(--accent-purple), var(--accent-pink));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.bank-list-item-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bank-list-item-check {
+    color: var(--accent-purple);
+    flex-shrink: 0;
+}
+
+.bank-list-empty {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: var(--space-lg);
+    font-size: 0.9rem;
+}
+
 .currency-symbol {
     position: absolute;
     left: var(--space-md);
